@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to 2026 🚀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { margin: 0; background: #000; color: white; font-family: 'Poppins', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        .stage { position: absolute; text-align: center; width: 100%; display: none; z-index: 10; }
+        #stage1 { display: block; }
+
+        /* Stage 2 Video Setup */
+        #video-wrapper { width: 95%; max-width: 900px; aspect-ratio: 16/9; border: 3px solid #00f2fe; border-radius: 10px; box-shadow: 0 0 40px #00f2fe; margin: auto; overflow: hidden; }
+        video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Stage 4 Gift Grid (Not Scattered) */
+        .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 500px; margin: 20px auto; padding: 10px; }
+        
+        /* Large Gift Boxes for Readability */
+        .gift-box { width: 180px; height: 180px; perspective: 1000px; cursor: pointer; margin: auto; }
+        .gift-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; }
+        .gift-box.flipped .gift-inner { transform: rotateY(180deg); }
+        .front, .back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+        .front { background: linear-gradient(45deg, #ff4757, #ff6b81); border: 3px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .back { background: #fff; transform: rotateY(180deg); overflow: hidden; border: 3px solid #00f2fe; }
+        .back img { width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+        .neon-claim { font-family: 'Bungee'; font-size: clamp(22px, 5vw, 40px); color: #f1c40f; text-shadow: 0 0 20px #f1c40f; cursor: pointer; animation: pulse 1s infinite; }
+        .finale-gif { width: 280px; border-radius: 20px; box-shadow: 0 0 30px #00ff88; margin-bottom: 20px; animation: float 3s infinite ease-in-out; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .warp-btn { padding: 15px 40px; font-size: 18px; font-family: 'Orbitron'; background: #ff4757; border: none; color: white; border-radius: 50px; cursor: pointer; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="stage1" class="stage">
+        <h1 style="font-family: 'Bungee'; color: #ff4757; font-size: 50px;">EXITING 2025...</h1>
+        <button class="warp-btn" onclick="startJourney()">LAUNCH TO 2026 🚀</button>
+    </div>
+
+    <div id="stage2" class="stage">
+        <div id="video-wrapper">
+            <video id="myVideo" onended="showClaimStage()">
+                <source src="vedio45.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div id="stage3" class="stage">
+        <div class="neon-claim" onclick="showGifts()">Click to claim your gift bby 🎁</div>
+    </div>
+
+    <div id="stage4" class="stage">
+        <div class="gift-grid" id="gift-grid"></div>
+    </div>
+
+    <div id="stage5" class="stage">
+        <img src="last14.jpeg" class="finale-gif">
+        <h1 style="font-family: 'Bungee'; color: #00ff88;">HAPPY NEW YEAR 2026!✨🌍</h1>
+        <button class="warp-btn" onclick="location.reload()">REPLAY 🔥 🔄</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="adui.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let stars = Array(150).fill().map(() => ({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, s: Math.random()*2, sp: Math.random()*1+0.5 }));
+        function draw() { ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="#fff"; stars.forEach(s=>{ ctx.beginPath(); ctx.arc(s.x,s.y,s.s,0,Math.PI*2); ctx.fill(); s.y+=s.sp; if(s.y>canvas.height)s.y=0; }); requestAnimationFrame(draw); }
+        draw();
+
+        function startJourney() {
+            document.getElementById('stage1').style.display = 'none';
+            document.getElementById('stage2').style.display = 'block';
+            const v = document.getElementById('myVideo');
+            v.muted = false; // Video sound on
+            v.play();
+        }
+
+        function showClaimStage() {
+            document.getElementById('bgMusic').play(); // Background music starts now
+            document.getElementById('stage2').style.display = 'none';
+            document.getElementById('stage3').style.display = 'block';
+        }
+
+        let giftsOpened = 0;
+        const gifLinks = [
+            'mem2.jpeg',
+            'mem1.jpeg',
+            'mem3.jpeg',
+            'mem4.jpeg'
+        ];
+
+        function showGifts() {
+            document.getElementById('stage3').style.display = 'none';
+            document.getElementById('stage4').style.display = 'block';
+            const grid = document.getElementById('gift-grid');
+            for(let i=0; i<4; i++) {
+                const box = document.createElement('div');
+                box.className = 'gift-box';
+                box.innerHTML = `<div class="gift-inner" onclick="openBox(this)"><div class="front">🎁</div><div class="back"><img src="${gifLinks[i]}"></div></div>`;
+                grid.appendChild(box);
+            }
+        }
+
+        function openBox(el) {
+            if(el.parentElement.classList.contains('flipped')) return;
+            el.parentElement.classList.add('flipped');
+            giftsOpened++;
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+
+            if(giftsOpened === 4) {
+                setTimeout(() => {
+                    document.getElementById('stage4').style.display = 'none';
+                    document.getElementById('stage5').style.display = 'block';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
